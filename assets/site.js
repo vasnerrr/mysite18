@@ -95,3 +95,17 @@ if (copy) {
     }
   });
 }
+
+/* Mobile menu */
+const menuBtn = document.querySelector(".menu-btn");
+const siteNav = document.querySelector("#site-nav");
+if (menuBtn && siteNav) {
+  const setMenu = (open) => {
+    menuBtn.setAttribute("aria-expanded", String(open));
+    document.documentElement.classList.toggle("menu-open", open);
+  };
+  menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+  siteNav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  window.matchMedia("(min-width: 621px)").addEventListener("change", () => setMenu(false));
+}
